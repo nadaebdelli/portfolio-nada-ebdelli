@@ -1,14 +1,17 @@
 import Hero from './components/sections/Hero/Hero';
 import Navbar from './components/layout/Navbar';
+import About from './components/sections/About/About';
+import Skills from './components/sections/Skills/Skills';
+import Experience from './components/sections/Experience/Experience';
 function App() {
   return (
     <>
-    <Navbar />
+      <Navbar />
       <main>
         <Hero />
-        <section id="about">About me</section>
-        <section id="skills">Skills</section>
-        <section id="experience">Experience</section>
+        <About />
+        <Skills />
+        <Experience />
         <section id="projects">Projects</section>
         <section id="contact">Contact</section>
       </main>

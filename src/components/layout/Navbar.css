@@ -7,14 +7,14 @@
   height: 6rem;
   display: flex;
   justify-content: center;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .navbar {
   position: relative;
   top: 1.5rem;
   left: auto;
-  width: min(90% - 2rem, 900px);
+  width: min(calc(90% - 2rem), 900px);
   height: fit-content;
   padding: 0.75rem 1rem;
   display: flex;
@@ -25,7 +25,6 @@
   background: rgba(24, 13, 34, 0.72);
   box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(1rem);
-  pointer-events: auto;
   transform: translateY(-150%);
   transition: transform 250ms ease;
 }

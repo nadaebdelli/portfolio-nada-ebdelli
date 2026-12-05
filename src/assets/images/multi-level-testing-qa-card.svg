@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t d">
+  <title id="t">Multi-Level Testing and QA: test plan in Kiwi TCMS, four testing activities, quality assurance</title>
+  <desc id="d">Workflow map of a software testing and quality-assurance project on an existing canteen application. A test plan and test cases are organized in Kiwi TCMS. Four parallel activities follow: unit tests with JUnit and Karma/Jasmine, end-to-end tests with Selenium, load testing with k6, and static code analysis with SonarQube. All activities contribute to quality assurance. No results are shown.</desc>
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 1 L11 6 L0 11 z" fill="#ff8bd8"/>
+    </marker>
+    <marker id="arrMain" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 1 L11 6 L0 11 z" fill="#ff3cac"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#0d0612"/>
+
+  <!-- Header -->
+  <rect x="40" y="38" width="36" height="4" rx="2" fill="#ff3cac"/>
+  <text x="40" y="82" font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif" font-size="32" font-weight="700" fill="#fff7fd" letter-spacing="0.5">Multi-Level Testing &amp; QA</text>
+  <text x="40" y="108" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="16" fill="#b9a8bd">Software testing &amp; quality assurance</text>
+  <rect x="520" y="44" width="240" height="34" rx="17" fill="#180d22" stroke="#ff3cac" stroke-width="1.5"/>
+  <text x="640" y="66" text-anchor="middle" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ff8bd8">Multi-level testing project</text>
+
+  <!-- Column labels -->
+  <g font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#b9a8bd" letter-spacing="1.5">
+    <text x="40" y="142">TEST MANAGEMENT</text>
+    <text x="270" y="142">TEST ACTIVITIES</text>
+    <text x="600" y="142">QUALITY FOCUS</text>
+  </g>
+
+  <!-- Connectors: Kiwi TCMS -> activities -->
+  <g fill="none" stroke="#ff8bd8" stroke-width="2" stroke-linecap="round" opacity="0.85">
+    <path d="M200 232 C236 232 234 182 268 182" marker-end="url(#arr)"/>
+    <path d="M200 265 C236 265 234 248 268 248" marker-end="url(#arr)"/>
+    <path d="M200 298 C236 298 234 314 268 314" marker-end="url(#arr)"/>
+    <path d="M200 331 C236 331 234 380 268 380" marker-end="url(#arr)"/>
+  </g>
+  <!-- Connectors: activities -> outcome -->
+  <g fill="none" stroke="#ff3cac" stroke-width="2.2" stroke-linecap="round">
+    <path d="M530 182 C566 182 564 232 598 232" marker-end="url(#arrMain)"/>
+    <path d="M530 248 C566 248 564 265 598 265" marker-end="url(#arrMain)"/>
+    <path d="M530 314 C566 314 564 298 598 298" marker-end="url(#arrMain)"/>
+    <path d="M530 380 C566 380 564 331 598 331" marker-end="url(#arrMain)"/>
+  </g>
+
+  <!-- Kiwi TCMS node -->
+  <rect x="40" y="154" width="160" height="254" rx="14" fill="#180d22" stroke="#ff3cac" stroke-width="2"/>
+  <g transform="translate(102,196)" fill="none" stroke="#ff3cac" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="5" width="32" height="40" rx="5"/>
+    <rect x="11" y="0" width="14" height="9" rx="3" fill="#180d22"/>
+    <path d="M8 19 l3 3 l5 -6 M8 29 l3 3 l5 -6 M8 39 l3 3 l5 -6"/>
+    <path d="M21 20 H29 M21 30 H29 M21 40 H29"/>
+  </g>
+  <text x="120" y="276" text-anchor="middle" font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#fff7fd">Kiwi TCMS</text>
+  <text x="120" y="302" text-anchor="middle" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="15" fill="#b9a8bd">Test plan</text>
+  <text x="120" y="324" text-anchor="middle" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="15" fill="#b9a8bd">Test cases</text>
+
+  <!-- Activity tracks -->
+  <g font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif">
+    <rect x="270" y="154" width="260" height="56" rx="12" fill="#180d22" stroke="#ff8bd8" stroke-opacity="0.4"/>
+    <rect x="270" y="220" width="260" height="56" rx="12" fill="#180d22" stroke="#ff8bd8" stroke-opacity="0.4"/>
+    <rect x="270" y="286" width="260" height="56" rx="12" fill="#180d22" stroke="#ff8bd8" stroke-opacity="0.4"/>
+    <rect x="270" y="352" width="260" height="56" rx="12" fill="#180d22" stroke="#ff8bd8" stroke-opacity="0.4"/>
+
+    <text x="326" y="179" font-size="17" font-weight="700" fill="#fff7fd">Unit tests</text>
+    <text x="326" y="198" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#b9a8bd">JUnit · Karma/Jasmine</text>
+    <text x="326" y="245" font-size="17" font-weight="700" fill="#fff7fd">End-to-end tests</text>
+    <text x="326" y="264" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#b9a8bd">Selenium</text>
+    <text x="326" y="311" font-size="17" font-weight="700" fill="#fff7fd">Load testing</text>
+    <text x="326" y="330" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#b9a8bd">k6</text>
+    <text x="326" y="377" font-size="17" font-weight="700" fill="#fff7fd">Static code analysis</text>
+    <text x="326" y="396" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#b9a8bd">SonarQube</text>
+  </g>
+
+  <!-- Track icons -->
+  <g fill="none" stroke="#ff3cac" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Unit: block with check -->
+    <g transform="translate(286,169)">
+      <rect x="1" y="1" width="24" height="24" rx="5"/>
+      <path d="M8 13 L12 17 L19 8"/>
+    </g>
+    <!-- E2E: window with play -->
+    <g transform="translate(286,235)">
+      <rect x="0" y="3" width="26" height="20" rx="3"/>
+      <path d="M0 9 H26"/>
+      <path d="M10 13 L10 19 L16 16 Z" fill="#ff3cac"/>
+    </g>
+    <!-- Load: rising bars -->
+    <g transform="translate(286,301)">
+      <path d="M0 24 H26"/>
+      <rect x="2" y="14" width="5" height="10" rx="1" fill="#ff3cac"/>
+      <rect x="10" y="8" width="5" height="16" rx="1" fill="#ff3cac"/>
+      <rect x="18" y="1" width="5" height="23" rx="1" fill="#ff3cac"/>
+    </g>
+    <!-- Static analysis: code lines with magnifier -->
+    <g transform="translate(286,367)">
+      <path d="M0 6 H11 M0 13 H8 M0 20 H11"/>
+      <circle cx="17" cy="12" r="6"/>
+      <path d="M21.5 16.5 L26 21"/>
+    </g>
+  </g>
+
+  <!-- Quality focus node -->
+  <rect x="600" y="154" width="160" height="254" rx="14" fill="#180d22" stroke="#ff3cac" stroke-width="2"/>
+  <rect x="600" y="154" width="160" height="254" rx="14" fill="#ff3cac" opacity="0.08"/>
+  <circle cx="680" cy="226" r="24" fill="none" stroke="#ff3cac" stroke-width="2.5"/>
+  <circle cx="680" cy="226" r="9" fill="none" stroke="#ff8bd8" stroke-width="2"/>
+  <circle cx="680" cy="226" r="3" fill="#ff3cac"/>
+  <text x="680" y="288" text-anchor="middle" font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#fff7fd">Quality</text>
+  <text x="680" y="313" text-anchor="middle" font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#fff7fd">activities</text>
+  <text x="680" y="350" text-anchor="middle" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#ff8bd8">Across test types</text>
+
+  <!-- Footer -->
+  <path d="M40 448 H760" stroke="#b9a8bd" stroke-opacity="0.25"/>
+  <text x="40" y="474" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#b9a8bd">Testing of an existing canteen application</text>
+  <text x="760" y="474" text-anchor="end" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#ff8bd8">Test plan &amp; execution</text>
+</svg>

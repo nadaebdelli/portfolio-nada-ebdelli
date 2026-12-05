@@ -1,9 +1,62 @@
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { experience } from '../../../data/experience'
+import useScrollReveal from '../../../hooks/useScrollReveal'
 import './Experience.css'
 
+gsap.registerPlugin(ScrollTrigger)
+
+const revealTargets = [
+  '.experience__label',
+  '.experience__content > h2',
+  '.experience-card',
+]
+
 function Experience() {
+  const experienceRef = useRef(null)
+  const timelineRef = useRef(null)
+  useScrollReveal(experienceRef, revealTargets)
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia()
+
+    media.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+        gsap.fromTo(
+          '.experience__progress',
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            transformOrigin: 'top center',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: timelineRef.current,
+              start: 'top center',
+              end: 'bottom center',
+              scrub: true,
+            },
+          },
+        )
+
+        gsap.utils.toArray('.experience-card', timelineRef.current).forEach((card) => {
+          ScrollTrigger.create({
+            trigger: card,
+            start: 'top 58%',
+            end: 'bottom 42%',
+            toggleClass: { targets: card, className: 'experience-card--active' },
+          })
+        })
+      },
+      timelineRef,
+    )
+
+    return () => media.revert()
+  }, [])
+
   return (
-    <section id="experience" className="experience">
+    <section id="experience" className="experience" ref={experienceRef}>
       <div className="experience__label">03 / Experience</div>
 
       <div className="experience__content">
@@ -12,7 +65,8 @@ function Experience() {
           <span> requirements to reality.</span>
         </h2>
 
-        <div className="experience__timeline">
+        <div className="experience__timeline" ref={timelineRef}>
+          <div className="experience__progress" aria-hidden="true" />
           {experience.map((item) => (
             <article className="experience-card" key={`${item.organization}-${item.period}`}>
               <div className="experience-card__marker" />

@@ -1,0 +1,133 @@
+.story-progress {
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  left: clamp(0.6rem, 2vw, 1.5rem);
+  width: 2.25rem;
+  transform: translateY(-50%);
+}
+
+.story-progress__track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  overflow: hidden;
+  background: rgba(255, 139, 216, 0.24);
+  transform: translateX(-50%);
+}
+
+.story-progress__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--color-primary), var(--color-primary-light));
+  transform: scaleY(var(--story-progress));
+  transform-origin: top;
+}
+
+.story-progress__links {
+  position: relative;
+  display: block;
+  height: min(54vh, 25rem);
+  min-height: 16rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-progress__links li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.story-progress__links a {
+  position: relative;
+  display: grid;
+  width: 2.25rem;
+  height: 1.3rem;
+  place-items: center;
+  border-radius: 999px;
+}
+
+.story-progress__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--color-primary-light);
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.story-progress__links a[aria-current='location'] .story-progress__dot {
+  transform: scale(1.2);
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: 0 0 0.9rem rgba(255, 60, 172, 0.8);
+}
+
+.story-progress__links a:hover .story-progress__dot {
+  transform: scale(1.3);
+  background: var(--color-primary-light);
+}
+
+.story-progress__links a:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 3px;
+}
+
+.story-progress__label {
+  position: absolute;
+  left: calc(100% + 0.5rem);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-0.25rem);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.story-progress__links a:hover .story-progress__label,
+.story-progress__links a:focus-visible .story-progress__label,
+.story-progress__links a[aria-current='location'] .story-progress__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 700px) {
+  .story-progress {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    transform: none;
+  }
+
+  .story-progress__track {
+    inset: 0;
+    width: 100%;
+    height: 3px;
+    transform: none;
+  }
+
+  .story-progress__fill {
+    transform: scaleX(var(--story-progress));
+    transform-origin: left;
+  }
+
+  .story-progress__links {
+    display: none;
+  }
+}

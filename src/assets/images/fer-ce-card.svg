@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="ferce-title ferce-desc">
+  <title id="ferce-title">FER-CE: conceptual research workflow</title>
+  <desc id="ferce-desc">Conceptual diagram with no results. One abstract face-image input branches into two approaches, vision-only (CNN, ViT) and vision-language (BLIP-2, LLaVA). Both are considered for compound emotion classification. The vision-language path also leads to an intended, exploratory explanation step: textual rationale plus facial-cue analysis.</desc>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#ff3cac"/>
+    </marker>
+    <marker id="ahSoft" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#ff8bd8"/>
+    </marker>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="halo" cx="0.8" cy="0.75" r="0.65">
+      <stop offset="0" stop-color="#ff3cac" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ff3cac" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="#0d0612"/>
+  <rect width="800" height="500" fill="url(#halo)"/>
+
+  <!-- Header -->
+  <rect x="36" y="32" width="74" height="26" rx="13" fill="none" stroke="#ff3cac" stroke-width="1.4"/>
+  <text x="73" y="50" text-anchor="middle" font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2" fill="#ff3cac">FER-CE</text>
+  <text x="36" y="96" font-family="'Space Grotesk', 'DM Sans', system-ui, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.3" fill="#fff7fd">Compound facial-expression recognition</text>
+
+  <!-- Connectors -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <!-- Input to both approaches -->
+    <path d="M168 262 C198 262 196 186 222 186" stroke="#ff3cac" marker-end="url(#ah)" filter="url(#glow)"/>
+    <path d="M168 262 C198 262 196 346 222 346" stroke="#ff3cac" marker-end="url(#ah)" filter="url(#glow)"/>
+    <!-- Both approaches to the task -->
+    <path d="M458 186 C488 186 488 182 514 182" stroke="#ff8bd8" marker-end="url(#ahSoft)"/>
+    <path d="M458 330 C494 330 482 204 514 204" stroke="#ff8bd8" marker-end="url(#ahSoft)"/>
+    <!-- Vision-language only to explanation (dashed = intended) -->
+    <path d="M458 362 L514 362" stroke="#ff3cac" stroke-dasharray="6 5" marker-end="url(#ah)" filter="url(#glow)"/>
+  </g>
+
+  <!-- Input: abstract face image -->
+  <g>
+    <rect x="36" y="186" width="132" height="152" rx="14" fill="#180d22" stroke="#fff7fd" stroke-opacity="0.14"/>
+    <rect x="60" y="202" width="84" height="94" rx="6" fill="#0d0612" stroke="#b9a8bd" stroke-opacity="0.35"/>
+    <g stroke="#ff3cac" stroke-width="2.2" fill="none" stroke-linecap="round">
+      <path d="M60 215 V202 H73"/>
+      <path d="M131 202 H144 V215"/>
+      <path d="M144 283 V296 H131"/>
+      <path d="M73 296 H60 V283"/>
+    </g>
+    <ellipse cx="102" cy="249" rx="23" ry="30" fill="none" stroke="#b9a8bd" stroke-opacity="0.6" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <g fill="#ff8bd8">
+      <circle cx="93" cy="242" r="2.6"/>
+      <circle cx="111" cy="242" r="2.6"/>
+      <circle cx="102" cy="253" r="2.1"/>
+      <circle cx="95" cy="264" r="1.9"/>
+      <circle cx="102" cy="265" r="1.9"/>
+      <circle cx="109" cy="264" r="1.9"/>
+    </g>
+    <g stroke="#ff8bd8" stroke-width="1.5" stroke-linecap="round">
+      <line x1="88" y1="234" x2="97" y2="234"/>
+      <line x1="107" y1="234" x2="116" y2="234"/>
+    </g>
+    <text x="102" y="322" text-anchor="middle" font-family="'Space Grotesk', 'DM Sans', system-ui, sans-serif" font-size="19" font-weight="600" fill="#fff7fd">Face image</text>
+  </g>
+
+  <!-- Vision-only -->
+  <g>
+    <rect x="224" y="140" width="234" height="92" rx="12" fill="#180d22" stroke="#ff3cac" stroke-opacity="0.45"/>
+    <rect x="224" y="158" width="3.5" height="56" rx="1.75" fill="#ff3cac"/>
+    <text x="246" y="181" font-family="'Space Grotesk', 'DM Sans', system-ui, sans-serif" font-size="23" font-weight="600" fill="#fff7fd">Vision-only</text>
+    <text x="246" y="211" font-family="'DM Sans', system-ui, sans-serif" font-size="19" font-weight="500" fill="#ff8bd8">CNN · ViT</text>
+  </g>
+
+  <!-- Neutral comparison marker -->
+  <line x1="341" y1="236" x2="341" y2="296" stroke="#b9a8bd" stroke-opacity="0.45" stroke-dasharray="3 4"/>
+  <circle cx="341" cy="266" r="19" fill="#0d0612" stroke="#b9a8bd" stroke-opacity="0.6"/>
+  <text x="341" y="272" text-anchor="middle" font-family="'DM Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#b9a8bd">vs</text>
+
+  <!-- Vision-language -->
+  <g>
+    <rect x="224" y="300" width="234" height="92" rx="12" fill="#180d22" stroke="#ff3cac" stroke-opacity="0.45"/>
+    <rect x="224" y="318" width="3.5" height="56" rx="1.75" fill="#ff3cac"/>
+    <text x="246" y="341" font-family="'Space Grotesk', 'DM Sans', system-ui, sans-serif" font-size="23" font-weight="600" fill="#fff7fd">Vision-language</text>
+    <text x="246" y="371" font-family="'DM Sans', system-ui, sans-serif" font-size="19" font-weight="500" fill="#ff8bd8">BLIP-2 · LLaVA</text>
+  </g>
+
+  <!-- Task -->
+  <g>
+    <rect x="518" y="140" width="246" height="92" rx="12" fill="#180d22" stroke="#fff7fd" stroke-opacity="0.2"/>
+    <text x="540" y="180" font-family="'Space Grotesk', 'DM Sans', system-ui, sans-serif" font-size="22" font-weight="600" fill="#fff7fd">Compound emotion</text>
+    <text x="540" y="208" font-family="'Space Grotesk', 'DM Sans', system-ui, sans-serif" font-size="22" font-weight="600" fill="#fff7fd">classification</text>
+  </g>
+
+  <!-- Intended explanation step (vision-language path) -->
+  <g>
+    <rect x="518" y="300" width="246" height="108" rx="12" fill="#180d22" stroke="#ff3cac" stroke-opacity="0.7" stroke-dasharray="6 5"/>
+    <text x="540" y="327" font-family="'DM Sans', system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3" fill="#ff8bd8">INTENDED · EXPLORATORY</text>
+    <text x="540" y="356" font-family="'Space Grotesk', 'DM Sans', system-ui, sans-serif" font-size="19" font-weight="600" fill="#fff7fd">Textual rationale</text>
+    <text x="540" y="384" font-family="'Space Grotesk', 'DM Sans', system-ui, sans-serif" font-size="19" font-weight="600" fill="#fff7fd">+ facial-cue analysis</text>
+  </g>
+</svg>

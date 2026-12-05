@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t d">
+  <title id="t">MYCITY architecture: four services, a Spring Boot orchestrator, one citizen dashboard</title>
+  <desc id="d">Left-to-right flow diagram. Four heterogeneous services (REST, SOAP, GraphQL, gRPC) send data to a Spring Boot orchestrator, which aggregates it into a unified citizen dashboard. Labeled as an academic project from 2025.</desc>
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 1 L11 6 L0 11 z" fill="#ff8bd8"/>
+    </marker>
+    <marker id="arrMain" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0 1 L13 7 L0 13 z" fill="#ff3cac"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#0d0612"/>
+
+  <!-- Header -->
+  <rect x="40" y="38" width="36" height="4" rx="2" fill="#ff3cac"/>
+  <text x="40" y="82" font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif" font-size="36" font-weight="700" fill="#fff7fd" letter-spacing="1">MYCITY</text>
+  <text x="40" y="108" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="16" fill="#b9a8bd">Smart-city microservices interoperability</text>
+  <rect x="540" y="44" width="220" height="34" rx="17" fill="#180d22" stroke="#ff3cac" stroke-width="1.5"/>
+  <text x="650" y="66" text-anchor="middle" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ff8bd8">Academic project · 2025</text>
+
+  <!-- Column labels -->
+  <g font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#b9a8bd" letter-spacing="1.5">
+    <text x="40" y="150">SERVICES</text>
+    <text x="405" y="170" text-anchor="middle">ORCHESTRATOR</text>
+    <text x="575" y="170">DASHBOARD</text>
+  </g>
+
+  <!-- Connectors: services -> orchestrator -->
+  <g fill="none" stroke="#ff8bd8" stroke-width="2" stroke-linecap="round" opacity="0.85">
+    <path d="M240 189 C290 189 290 236 333 236" marker-end="url(#arr)"/>
+    <path d="M240 251 C290 251 290 266 333 266" marker-end="url(#arr)"/>
+    <path d="M240 313 C290 313 290 298 333 298" marker-end="url(#arr)"/>
+    <path d="M240 375 C290 375 290 328 333 328" marker-end="url(#arr)"/>
+  </g>
+  <!-- Connector: orchestrator -> dashboard -->
+  <path d="M475 282 H573" fill="none" stroke="#ff3cac" stroke-width="3" stroke-linecap="round" marker-end="url(#arrMain)"/>
+
+  <!-- Service nodes -->
+  <g font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#fff7fd">
+    <rect x="40" y="164" width="200" height="50" rx="12" fill="#180d22" stroke="#ff8bd8" stroke-opacity="0.4"/>
+    <rect x="40" y="226" width="200" height="50" rx="12" fill="#180d22" stroke="#ff8bd8" stroke-opacity="0.4"/>
+    <rect x="40" y="288" width="200" height="50" rx="12" fill="#180d22" stroke="#ff8bd8" stroke-opacity="0.4"/>
+    <rect x="40" y="350" width="200" height="50" rx="12" fill="#180d22" stroke="#ff8bd8" stroke-opacity="0.4"/>
+    <text x="96" y="196">REST</text>
+    <text x="96" y="258">SOAP</text>
+    <text x="96" y="320">GraphQL</text>
+    <text x="96" y="382">gRPC</text>
+  </g>
+
+  <!-- Service icons -->
+  <g fill="none" stroke="#ff3cac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- REST: two-way arrows -->
+    <path d="M56 184H76M72 180l4 4-4 4M76 194H56M60 190l-4 4 4 4"/>
+    <!-- SOAP: envelope -->
+    <rect x="55" y="243" width="22" height="16" rx="3"/>
+    <path d="M55 245 L66 253 L77 245"/>
+    <!-- GraphQL: hexagon with nodes -->
+    <path d="M66 302 L75.5 307.5 L75.5 318.5 L66 324 L56.5 318.5 L56.5 307.5 Z"/>
+    <!-- gRPC: double chevron -->
+    <path d="M58 367 L66 375 L58 383 M68 367 L76 375 L68 383"/>
+  </g>
+  <g fill="#ff3cac">
+    <circle cx="66" cy="302" r="2.5"/>
+    <circle cx="75.5" cy="318.5" r="2.5"/>
+    <circle cx="56.5" cy="318.5" r="2.5"/>
+  </g>
+
+  <!-- Orchestrator -->
+  <rect x="335" y="190" width="140" height="184" rx="14" fill="#180d22" stroke="#ff3cac" stroke-width="2"/>
+  <g stroke="#ff8bd8" stroke-width="1.5" opacity="0.8">
+    <path d="M405 236 V214 M405 236 H427 M405 236 V258 M405 236 H383"/>
+  </g>
+  <circle cx="405" cy="236" r="9" fill="#ff3cac"/>
+  <g fill="#ff8bd8">
+    <circle cx="405" cy="212" r="4.5"/>
+    <circle cx="429" cy="236" r="4.5"/>
+    <circle cx="405" cy="260" r="4.5"/>
+    <circle cx="381" cy="236" r="4.5"/>
+  </g>
+  <text x="405" y="304" text-anchor="middle" font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#fff7fd">Spring Boot</text>
+  <text x="405" y="326" text-anchor="middle" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="16" fill="#b9a8bd">orchestrator</text>
+  <text x="405" y="355" text-anchor="middle" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#ff8bd8">aggregates data</text>
+
+  <!-- Dashboard (abstract placeholder blocks, no content) -->
+  <rect x="575" y="190" width="185" height="184" rx="14" fill="#180d22" stroke="#ff8bd8" stroke-opacity="0.5" stroke-width="1.5"/>
+  <g fill="#b9a8bd">
+    <circle cx="591" cy="205" r="3.5" opacity="0.7"/>
+    <circle cx="604" cy="205" r="3.5" opacity="0.5"/>
+    <circle cx="617" cy="205" r="3.5" opacity="0.35"/>
+  </g>
+  <path d="M575 218 H760" stroke="#ff8bd8" stroke-opacity="0.25"/>
+  <rect x="591" y="230" width="153" height="42" rx="6" fill="#ff3cac" opacity="0.3"/>
+  <rect x="591" y="282" width="72" height="40" rx="6" fill="#ff8bd8" opacity="0.2"/>
+  <rect x="672" y="282" width="72" height="40" rx="6" fill="#ff8bd8" opacity="0.2"/>
+  <rect x="591" y="334" width="153" height="9" rx="4.5" fill="#b9a8bd" opacity="0.35"/>
+  <rect x="591" y="352" width="100" height="9" rx="4.5" fill="#b9a8bd" opacity="0.25"/>
+  <text x="667" y="398" text-anchor="middle" font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#fff7fd">Unified citizen</text>
+  <text x="667" y="419" text-anchor="middle" font-family="'Space Grotesk','DM Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#fff7fd">dashboard</text>
+
+  <!-- Footer -->
+  <path d="M40 448 H760" stroke="#b9a8bd" stroke-opacity="0.25"/>
+  <text x="40" y="474" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#b9a8bd">Early microservices project · to be developed further</text>
+  <text x="760" y="474" text-anchor="end" font-family="'DM Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#ff8bd8">REST · SOAP · GraphQL · gRPC</text>
+</svg>

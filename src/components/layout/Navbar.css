@@ -30,7 +30,8 @@
 }
 
 .navbar-shell:hover .navbar,
-.navbar:focus-within {
+.navbar:focus-within,
+.navbar-shell--scrolled .navbar {
   transform: translateY(0);
 }
 
@@ -54,6 +55,9 @@
 }
 
 .navbar__links a {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.3rem;
   color: var(--color-muted);
   font-size: 0.85rem;
   transition: color 200ms ease;
@@ -61,6 +65,29 @@
 
 .navbar__links a:hover,
 .navbar__links a:focus-visible {
+  color: var(--color-primary-light);
+}
+
+.navbar__links a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-primary);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.navbar__links a:hover::after,
+.navbar__links a:focus-visible::after,
+.navbar__links a[aria-current='location']::after {
+  transform: scaleX(1);
+}
+
+.navbar__links a[aria-current='location'] {
   color: var(--color-primary-light);
 }
 

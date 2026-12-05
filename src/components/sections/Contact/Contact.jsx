@@ -1,0 +1,93 @@
+import { useRef } from 'react'
+import resumePdf from '../../../assets/documents/Nada_Ebdelli_CV.pdf'
+import useScrollReveal from '../../../hooks/useScrollReveal'
+import './Contact.css'
+
+const revealTargets = [
+  '.contact__label',
+  '.contact__eyebrow',
+  '.contact__content > h2',
+  '.contact__intro',
+  '.contact-link',
+  '.contact__resume',
+  '.contact__footer',
+]
+
+const contactLinks = [
+  {
+    label: 'Email',
+    value: 'nada.ebdelli@enicar.ucar.tn',
+    href: 'mailto:nada.ebdelli@enicar.ucar.tn',
+  },
+  {
+    label: 'Personal email',
+    value: 'nadaebdelli4@gmail.com',
+    href: 'mailto:nadaebdelli4@gmail.com',
+  },
+  {
+    label: 'Phone',
+    value: '+219 99014453',
+    href: 'tel:+21999014453',
+  },
+  {
+    label: 'GitHub',
+    value: 'github.com/NADAEB21',
+    href: 'https://github.com/NADAEB21',
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/nada-ebdelli-2a844621b',
+    href: 'https://www.linkedin.com/in/nada-ebdelli-2a844621b/',
+    external: true,
+  },
+]
+
+function Contact() {
+  const contactRef = useRef(null)
+  useScrollReveal(contactRef, revealTargets)
+
+  return (
+    <section id="contact" className="contact" ref={contactRef}>
+      <div className="contact__label">05 / Contact</div>
+
+      <div className="contact__content">
+        <p className="contact__eyebrow">Have a project or opportunity?</p>
+        <h2>
+          Let&apos;s make
+          <span> something useful.</span>
+        </h2>
+        <p className="contact__intro">
+          I&apos;m always glad to connect about thoughtful products, engineering,
+          and emerging technology.
+        </p>
+
+        <div className="contact__links">
+          {contactLinks.map((link) => (
+            <a
+              className="contact-link"
+              href={link.href}
+              key={link.label}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noreferrer' : undefined}
+            >
+              <span className="contact-link__label">{link.label}</span>
+              <span className="contact-link__value">{link.value}</span>
+              <span className="contact-link__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <a className="contact__resume" href={resumePdf} download="Nada-Ebdelli-CV.pdf">
+          Download my CV <span aria-hidden="true">↓</span>
+        </a>
+
+        <p className="contact__footer">Nada Ebdelli · Computer Engineer</p>
+      </div>
+    </section>
+  )
+}
+
+export default Contact

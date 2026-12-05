@@ -3,17 +3,23 @@ import Navbar from './components/layout/Navbar';
 import About from './components/sections/About/About';
 import Skills from './components/sections/Skills/Skills';
 import Experience from './components/sections/Experience/Experience';
+import ProcessMarquee from './components/sections/ProcessMarquee/ProcessMarquee';
+import Projects from './components/sections/Projects/Projects';
+import Contact from './components/sections/Contact/Contact';
+import StoryProgress from './components/layout/StoryProgress';
 function App() {
   return (
     <>
       <Navbar />
+      <StoryProgress />
       <main>
         <Hero />
         <About />
         <Skills />
         <Experience />
-        <section id="projects">Projects</section>
-        <section id="contact">Contact</section>
+        <ProcessMarquee />
+        <Projects />
+        <Contact />
       </main>
     </>
   );

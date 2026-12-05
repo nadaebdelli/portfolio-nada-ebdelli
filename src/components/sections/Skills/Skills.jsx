@@ -1,4 +1,13 @@
+import { useRef } from 'react'
+import useScrollReveal from '../../../hooks/useScrollReveal'
 import './Skills.css'
+
+const revealTargets = [
+  '.skills__label',
+  '.skills__content > h2',
+  '.skills__intro',
+  '.skill-card',
+]
 
 const skillGroups = [
   {
@@ -28,8 +37,11 @@ const skillGroups = [
 ]
 
 function Skills() {
+  const skillsRef = useRef(null)
+  useScrollReveal(skillsRef, revealTargets)
+
   return (
-    <section id="skills" className="skills">
+    <section id="skills" className="skills" ref={skillsRef}>
       <div className="skills__label">02 / Toolbox</div>
 
       <div className="skills__content">

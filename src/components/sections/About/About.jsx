@@ -1,8 +1,15 @@
+import { useRef } from 'react'
+import useScrollReveal from '../../../hooks/useScrollReveal'
 import "./About.css";
 
+const revealTargets = ['.about__label', '.about__content > h2', '.about__text p']
+
 function About() {
+  const aboutRef = useRef(null)
+  useScrollReveal(aboutRef, revealTargets)
+
   return (
-    <section id="about" className="about">
+    <section id="about" className="about" ref={aboutRef}>
       <div className="about__label">01 / About me</div>
 
       <div className="about__content">

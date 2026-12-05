@@ -47,12 +47,19 @@
   bottom: 0.4rem;
   left: 0;
   width: 1px;
-  background: linear-gradient(
-    to bottom,
-    var(--color-primary),
-    var(--color-border),
-    transparent
-  );
+  background: var(--color-border);
+}
+
+.experience__progress {
+  position: absolute;
+  z-index: 1;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-primary-light));
+  transform: scaleY(0);
+  transform-origin: top;
 }
 
 .experience-card {
@@ -73,6 +80,11 @@
   transform: translateX(0.35rem);
 }
 
+.experience-card--active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 28px rgba(255, 60, 172, 0.12);
+}
+
 .experience-card__marker {
   position: absolute;
   top: 1.9rem;
@@ -83,6 +95,14 @@
   border-radius: 50%;
   background: var(--color-primary);
   box-shadow: 0 0 1rem var(--color-primary);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.experience-card--active .experience-card__marker {
+  transform: scale(1.25);
+  box-shadow: 0 0 1.3rem var(--color-primary);
 }
 
 .experience-card__period,

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
-import portrait from '../../../assets/images/nada-portrait.png'
+import portrait from '../../../assets/images/nada-portrait.webp'
 import { MOTION_OK, introReady } from '../../../lib/motion'
 import ParticleName from './ParticleName'
 import "./Hero.css";
@@ -151,7 +151,14 @@ function Hero() {
           <div className="hero__orbit hero__orbit--outer" aria-hidden="true" />
           <div className="hero__orbit hero__orbit--inner" aria-hidden="true" />
           <div className="hero__portrait-frame">
-            <img className="hero__portrait" src={portrait} alt="Portrait of Nada Ebdelli" />
+            <img
+              className="hero__portrait"
+              src={portrait}
+              alt="Portrait of Nada Ebdelli"
+              width="800"
+              height="689"
+              fetchPriority="high"
+            />
           </div>
           <span className="hero__orbit-dot" aria-hidden="true" />
         </div>

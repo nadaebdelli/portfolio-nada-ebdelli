@@ -65,6 +65,7 @@ function FeaturedEpos({ project }) {
             className="epos-showcase__video"
             controls
             preload="metadata"
+            poster={project.poster}
             onLoadedMetadata={() => ScrollTrigger.refresh()}
             aria-label={`${project.name} project demo`}
           >

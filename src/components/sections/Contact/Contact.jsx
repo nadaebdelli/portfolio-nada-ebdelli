@@ -26,8 +26,14 @@ const contactLinks = [
   },
   {
     label: 'Phone',
-    value: '+219 99014453',
-    href: 'tel:+21999014453',
+    value: '+216 99 014 453',
+    href: 'tel:+21699014453',
+  },
+  {
+    label: 'WhatsApp',
+    value: 'Chat on WhatsApp',
+    href: 'https://wa.me/21699014453',
+    external: true,
   },
   {
     label: 'GitHub',

@@ -348,11 +348,21 @@
   overflow-x: clip;
 }
 
+.projects__rail {
+  /* Last grid column: beside the label on desktop, full width on mobile. */
+  grid-column: -2 / -1;
+  min-width: 0;
+}
+
 .projects__rail-progress {
   display: none;
 }
 
 .projects__rail--horizontal {
+  /* Full page width, centred, whatever the label column does. */
+  grid-column: 1 / -1;
+  width: var(--page-width, 100vw);
+  margin-left: calc((100% - var(--page-width, 100vw)) / 2);
   overflow: hidden;
   /* Slides fade in and out at the window edges instead of being cut off. */
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 90%, transparent);
@@ -360,8 +370,9 @@
 
 .projects__rail--horizontal .projects__rail-progress {
   display: block;
+  width: var(--slide-width);
   height: 2px;
-  margin-bottom: 1.5rem;
+  margin: 0 auto 1.5rem;
   background: rgba(255, 139, 216, 0.18);
 }
 
@@ -377,6 +388,7 @@
   display: flex;
   width: max-content;
   gap: 1.5rem;
+  padding-inline: var(--rail-inset);
   will-change: transform;
 }
 

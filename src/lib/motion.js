@@ -90,3 +90,26 @@ export function revealHeading(element, { start = 'top 85%' } = {}) {
       }),
   })
 }
+
+/** Reads the palette from the CSS custom properties in index.css. */
+export function readPalette() {
+  const styles = getComputedStyle(document.documentElement)
+  const read = (name) => styles.getPropertyValue(name).trim()
+  return {
+    bg: read('--color-bg'),
+    surface: read('--color-surface'),
+    primary: read('--color-primary'),
+    primaryLight: read('--color-primary-light'),
+    text: read('--color-text'),
+    muted: read('--color-muted'),
+  }
+}
+
+/** "#ff3cac" -> "rgba(255, 60, 172, alpha)" */
+export function withAlpha(hex, alpha) {
+  const value = hex.replace('#', '')
+  const r = parseInt(value.slice(0, 2), 16)
+  const g = parseInt(value.slice(2, 4), 16)
+  const b = parseInt(value.slice(4, 6), 16)
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
+}

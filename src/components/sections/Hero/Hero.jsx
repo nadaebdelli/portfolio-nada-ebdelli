@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import portrait from '../../../assets/images/nada-portrait.png'
 import { MOTION_OK, introReady } from '../../../lib/motion'
+import ParticleName from './ParticleName'
 import "./Hero.css";
 
 function Hero() {
@@ -121,12 +122,13 @@ function Hero() {
 
   return (
     <section id="hero" className="hero" ref={heroRef}>
+      <ParticleName targetSelector=".hero__name" />
       <div className="hero__inner">
         <div className="hero__copy">
           <p className="hero__eyebrow">Computer Engineer · Full-Stack Developer</p>
 
           <h1 className="hero__title">
-            Hi, I&apos;m <span>Nada.</span>
+            Hi, I&apos;m <span className="hero__name">Nada.</span>
           </h1>
 
           <p className="hero__description">

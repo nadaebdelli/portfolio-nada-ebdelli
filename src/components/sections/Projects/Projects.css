@@ -343,6 +343,48 @@
   font-size: 0.8rem;
 }
 
+/* ---------- Source code link ---------- */
+
+.repo-link {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    translate 200ms ease;
+}
+
+.repo-link svg {
+  font-size: 1.05rem;
+}
+
+.repo-link:hover {
+  translate: 0 -2px;
+  background: var(--color-primary);
+  color: #190817;
+}
+
+.repo-link:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 3px;
+}
+
+.project-card .repo-link {
+  margin-top: 1.25rem;
+}
+
+.epos-showcase__meta .repo-link {
+  margin-left: auto;
+}
+
 /* ---------- Horizontal gallery (desktop, enabled from JS) ---------- */
 
 .projects {

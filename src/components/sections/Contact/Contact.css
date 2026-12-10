@@ -2,7 +2,8 @@
   min-height: 85svh;
   padding: 8rem 8vw 3rem;
   display: grid;
-  grid-template-columns: minmax(8rem, 0.35fr) minmax(0, 1fr);
+  grid-template-columns: var(--section-columns);
+  justify-content: center;
   gap: 3rem;
   border-top: 1px solid var(--color-border);
   background:
@@ -144,12 +145,12 @@
 
 @media (max-width: 700px) {
   .contact {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding: 6rem 1.5rem 2rem;
   }
 
   .contact__links {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -2,7 +2,8 @@
   min-height: 80svh;
   padding: 8rem 8vw;
   display: grid;
-  grid-template-columns: minmax(8rem, 0.35fr) minmax(0, 1fr);
+  grid-template-columns: var(--section-columns);
+  justify-content: center;
   gap: 3rem;
   align-items: center;
   border-top: 1px solid var(--color-border);
@@ -50,7 +51,7 @@
 
 @media (max-width: 700px) {
   .about {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding: 6rem 1.5rem;
   }

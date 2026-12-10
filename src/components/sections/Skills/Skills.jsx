@@ -1,6 +1,8 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import useScrollReveal from '../../../hooks/useScrollReveal'
 import useSplitHeadings from '../../../hooks/useSplitHeadings'
+import { skillGroups } from '../../../data/skills'
+import SkillConstellation from './SkillConstellation'
 import './Skills.css'
 
 const revealTargets = [
@@ -9,35 +11,11 @@ const revealTargets = [
   '.skill-card',
 ]
 
-const skillGroups = [
-  {
-    title: 'Frontend',
-    skills: ['Angular', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML/CSS'],
-  },
-  {
-    title: 'Backend',
-    skills: ['Spring Boot', 'Node.js', 'Flask', 'FastAPI', 'Python', 'Java'],
-  },
-  {
-    title: 'Data & Storage',
-    skills: ['PostgreSQL', 'MySQL', 'SQL', 'DuckDB', 'Hadoop', 'Spark'],
-  },
-  {
-    title: 'Quality & Delivery',
-    skills: ['JUnit', 'Selenium', 'k6', 'Docker', 'GitHub Actions', 'SonarCloud'],
-  },
-  {
-    title: 'AI Direction',
-    skills: ['RAG', 'Embeddings', 'Evaluation', 'Data Pipelines', 'PyTorch', 'Ollama'],
-  },
-  {
-    title: 'Cloud & Infrastructure',
-    skills: ['Azure', 'Kubernetes', 'Terraform', 'Linux', 'Git/GitHub'],
-  },
-]
 
 function Skills() {
   const skillsRef = useRef(null)
+  const [highlightGroup, setHighlightGroup] = useState(null)
+  const [litGroup, setLitGroup] = useState(-1)
   useScrollReveal(skillsRef, revealTargets)
   useSplitHeadings(skillsRef)
 
@@ -55,10 +33,28 @@ function Skills() {
           I choose technologies according to the problem, the product, and the
           level of reliability required.
         </p>
+      </div>
 
+      <div className="skills__stage">
+        <SkillConstellation
+          groups={skillGroups}
+          highlightGroup={highlightGroup}
+          onActiveGroupChange={setLitGroup}
+        />
         <div className="skills__grid">
-          {skillGroups.map((group) => (
-            <article className="skill-card" key={group.title}>
+          {skillGroups.map((group, groupIndex) => (
+            <article
+              className={[
+                'skill-card',
+                groupIndex <= litGroup && 'skill-card--lit',
+                groupIndex === litGroup && 'skill-card--current',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              key={group.title}
+              onMouseEnter={() => setHighlightGroup(groupIndex)}
+              onMouseLeave={() => setHighlightGroup(null)}
+            >
               <h3>{group.title}</h3>
 
               <ul>

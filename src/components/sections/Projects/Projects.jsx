@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { DESKTOP_MOTION, MOTION_OK } from '../../../lib/motion'
+import { DESKTOP_MOTION, MOTION_OK, getLenis } from '../../../lib/motion'
 import useScrollReveal, { batchReveal } from '../../../hooks/useScrollReveal'
 import useSplitHeadings from '../../../hooks/useSplitHeadings'
 import { projects } from '../../../data/projects'
+import EposBlueprint from './EposBlueprint'
 import './Projects.css'
 
 const revealTargets = [
@@ -55,6 +56,8 @@ function FeaturedEpos({ project }) {
         <h3 id="epos-title">{project.name}</h3>
         <p className="epos-showcase__summary">{project.summary}</p>
       </header>
+
+      <EposBlueprint />
 
       <div className="epos-showcase__layout">
         <div className="epos-showcase__media">
@@ -134,9 +137,16 @@ function Projects() {
       const track = trackRef.current
       rail.classList.add('projects__rail--horizontal')
 
-      // Each slide fills most of the rail so one project is in focus at a time.
-      const sizeSlides = () =>
-        rail.style.setProperty('--slide-width', `${Math.round(rail.clientWidth * 0.86)}px`)
+      const slides = gsap.utils.toArray('.project-card', track)
+
+      // The rail spans the full page width; each slide is centred when it is in focus.
+      const sizeSlides = () => {
+        const pageWidth = document.documentElement.clientWidth
+        const slideWidth = Math.round(Math.min(1024, pageWidth * 0.8))
+        rail.style.setProperty('--page-width', `${pageWidth}px`)
+        rail.style.setProperty('--slide-width', `${slideWidth}px`)
+        rail.style.setProperty('--rail-inset', `${Math.round((pageWidth - slideWidth) / 2)}px`)
+      }
       sizeSlides()
 
       const distance = () => Math.max(0, track.scrollWidth - rail.clientWidth)
@@ -158,7 +168,7 @@ function Projects() {
       })
 
       // Each slide eases into focus as it travels into the middle of the window.
-      const cardTweens = gsap.utils.toArray('.project-card', track).map((card) =>
+      const cardTweens = slides.map((card) =>
         gsap.fromTo(
           card,
           { opacity: 0.35, scale: 0.92 },
@@ -170,20 +180,48 @@ function Projects() {
               trigger: card,
               containerAnimation: tween,
               start: 'left right',
-              end: 'center 60%',
+              end: 'center center',
               scrub: true,
             },
           },
         ),
       )
 
+      // When scrolling stops inside the gallery, glide so the nearest slide is centred.
+      // Done through Lenis (not ScrollTrigger's snap) so the two never fight.
+      let settledIndex = 0
+      const settleOnSlide = () => {
+        const trigger = tween.scrollTrigger
+        const lenis = getLenis()
+        if (!trigger || !lenis || slides.length < 2 || !trigger.isActive) return
+        const step = 1 / (slides.length - 1)
+        const position = trigger.progress / step
+        // A deliberate nudge (>15% of a slide) moves on in the scroll direction.
+        const index =
+          Math.abs(position - settledIndex) > 0.15
+            ? trigger.direction > 0
+              ? Math.ceil(position - 0.001)
+              : Math.floor(position + 0.001)
+            : settledIndex
+        settledIndex = gsap.utils.clamp(0, slides.length - 1, index)
+        const nearest = settledIndex * step
+        const target = trigger.start + nearest * (trigger.end - trigger.start)
+        if (Math.abs(target - lenis.scroll) > 2) {
+          lenis.scrollTo(target, { duration: 0.6, easing: (t) => 1 - (1 - t) ** 3 })
+        }
+      }
+      ScrollTrigger.addEventListener('scrollEnd', settleOnSlide)
+
       ScrollTrigger.refresh()
 
       return () => {
+        ScrollTrigger.removeEventListener('scrollEnd', settleOnSlide)
         cardTweens.forEach((cardTween) => cardTween.scrollTrigger?.kill())
         rail.classList.remove('projects__rail--horizontal')
         rail.style.removeProperty('--rail-progress')
         rail.style.removeProperty('--slide-width')
+        rail.style.removeProperty('--page-width')
+        rail.style.removeProperty('--rail-inset')
       }
     })
 
@@ -212,11 +250,12 @@ function Projects() {
         </p>
 
         {featuredProject && <FeaturedEpos project={featuredProject} />}
+      </div>
 
-        <div className="projects__rail" ref={railRef}>
-          <div className="projects__rail-progress" aria-hidden="true">
-            <span />
-          </div>
+      <div className="projects__rail" ref={railRef}>
+        <div className="projects__rail-progress" aria-hidden="true">
+          <span />
+        </div>
         <div className="projects__grid" ref={trackRef}>
           {supportingProjects.map((project) => (
             <article className="project-card" key={project.name}>
@@ -228,16 +267,16 @@ function Projects() {
                   loading="lazy"
                 />
               )}
-
+  
               <div className="project-card__header">
                 <span className="project-card__number">{project.number}</span>
                 <p className="project-card__type">{project.type}</p>
               </div>
-
+  
               <h3>{project.name}</h3>
               <p className="project-card__summary">{project.summary}</p>
               <p className="project-card__contribution">{project.contribution}</p>
-
+  
               <ul
                 className="project-card__technologies"
                 aria-label={`${project.name} technologies`}
@@ -248,7 +287,6 @@ function Projects() {
               </ul>
             </article>
           ))}
-        </div>
         </div>
       </div>
     </section>

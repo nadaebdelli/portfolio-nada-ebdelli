@@ -1,0 +1,50 @@
+.constellation {
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.constellation__canvas {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.constellation__canvas:active {
+  cursor: grabbing;
+}
+
+.constellation__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 1.6rem;
+}
+
+.constellation__caption-label {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.constellation__caption-group {
+  color: var(--color-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .constellation__canvas {
+    max-width: 24rem;
+    cursor: default;
+  }
+}

@@ -1,0 +1,132 @@
+.epos-blueprint {
+  margin: 0 0 2rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background:
+    linear-gradient(rgba(255, 139, 216, 0.05) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+    linear-gradient(90deg, rgba(255, 139, 216, 0.05) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+    rgba(13, 6, 18, 0.55);
+}
+
+.epos-blueprint__scroller {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.epos-blueprint__svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+  overflow: visible;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Connectors */
+.bp-line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.bp-line--frame {
+  stroke: rgba(255, 139, 216, 0.45);
+  stroke-width: 1;
+}
+
+.bp-route {
+  fill: none;
+  stroke: none;
+}
+
+/* Nodes */
+.bp-node rect {
+  fill: var(--color-surface);
+  stroke: rgba(255, 139, 216, 0.55);
+  stroke-width: 1;
+}
+
+.bp-node--service rect {
+  fill: var(--color-surface-light);
+}
+
+.bp-node__title {
+  fill: var(--color-text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.bp-node--service .bp-node__title {
+  font-size: 13px;
+}
+
+.bp-node__subtitle {
+  fill: var(--color-muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+/* Labels */
+.bp-label text {
+  fill: var(--color-primary-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.bp-label__bg {
+  fill: var(--color-bg);
+  stroke: rgba(255, 139, 216, 0.45);
+}
+
+.bp-label .bp-label--accent {
+  fill: var(--color-primary);
+  text-anchor: start;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* Packets */
+.bp-packet {
+  fill: var(--color-primary-light);
+  filter: drop-shadow(0 0 4px var(--color-primary));
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Metrics */
+.epos-blueprint__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2.5rem;
+  margin-top: 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.epos-blueprint__metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.epos-blueprint__metric strong {
+  color: var(--color-text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-packet {
+    display: none;
+  }
+}

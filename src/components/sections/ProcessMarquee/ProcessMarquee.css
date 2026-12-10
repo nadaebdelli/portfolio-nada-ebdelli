@@ -32,6 +32,11 @@
   animation-play-state: paused;
 }
 
+/* GSAP takes over the loop when motion is allowed. */
+.process-marquee--scripted .process-marquee__track {
+  animation: none;
+}
+
 .process-marquee__group {
   flex-shrink: 0;
   gap: clamp(1.5rem, 4vw, 4rem);

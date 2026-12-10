@@ -3,13 +3,13 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { experience } from '../../../data/experience'
 import useScrollReveal from '../../../hooks/useScrollReveal'
+import useSplitHeadings from '../../../hooks/useSplitHeadings'
 import './Experience.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const revealTargets = [
   '.experience__label',
-  '.experience__content > h2',
   '.experience-card',
 ]
 
@@ -17,6 +17,7 @@ function Experience() {
   const experienceRef = useRef(null)
   const timelineRef = useRef(null)
   useScrollReveal(experienceRef, revealTargets)
+  useSplitHeadings(experienceRef)
 
   useLayoutEffect(() => {
     const media = gsap.matchMedia()

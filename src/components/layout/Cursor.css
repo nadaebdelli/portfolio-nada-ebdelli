@@ -1,0 +1,46 @@
+.cursor {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cursor__dot,
+.cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-primary);
+}
+
+.cursor__ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 139, 216, 0.7);
+  transition:
+    width 250ms ease,
+    height 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease;
+}
+
+.cursor__ring--active {
+  width: 64px;
+  height: 64px;
+  border-color: var(--color-primary);
+  background: rgba(255, 60, 172, 0.1);
+}
+
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

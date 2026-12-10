@@ -1,4 +1,5 @@
 import eposVideo from '../assets/videos/epos_vid.mp4'
+import eposPoster from '../assets/videos/epos-poster.webp'
 import ferCeGraphic from '../assets/images/fer-ce-card.svg'
 import myCityGraphic from '../assets/images/mycity-card.svg'
 import pentestlabGraphic from '../assets/images/pentestlab-card.svg'
@@ -22,6 +23,7 @@ export const projects = [
       'Docker',
     ],
     video: eposVideo,
+    poster: eposPoster,
     featured: true,
     workflow: [
       {

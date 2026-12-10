@@ -12,6 +12,8 @@
   --color-muted: #b9a8bd;
   --color-border: rgba(255, 60, 172, 0.22);
   --shadow-pink: 0 0 40px rgba(255, 60, 172, 0.25);
+  /* Label column + content column, centred as one block on wide screens. */
+  --section-columns: minmax(8rem, 11rem) minmax(0, 68rem);
 }
 
 * {

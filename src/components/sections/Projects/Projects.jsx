@@ -1,12 +1,29 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { FaGithub } from 'react-icons/fa6'
 import { DESKTOP_MOTION, MOTION_OK, getLenis } from '../../../lib/motion'
 import useScrollReveal, { batchReveal } from '../../../hooks/useScrollReveal'
 import useSplitHeadings from '../../../hooks/useSplitHeadings'
 import { projects } from '../../../data/projects'
 import EposBlueprint from './EposBlueprint'
 import './Projects.css'
+
+function RepoLink({ project }) {
+  if (!project.repo) return null
+  return (
+    <a
+      className="repo-link"
+      href={project.repo}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`View ${project.name} source code on GitHub`}
+    >
+      <FaGithub aria-hidden="true" />
+      <span>View code</span>
+    </a>
+  )
+}
 
 const revealTargets = [
   '.projects__label',
@@ -52,6 +69,7 @@ function FeaturedEpos({ project }) {
           <span className="epos-showcase__number">{project.number}</span>
           <span>{project.type}</span>
           <span className="epos-showcase__featured">Featured case study</span>
+          <RepoLink project={project} />
         </div>
         <h3 id="epos-title">{project.name}</h3>
         <p className="epos-showcase__summary">{project.summary}</p>
@@ -286,6 +304,8 @@ function Projects() {
                   <li key={technology}>{technology}</li>
                 ))}
               </ul>
+
+              <RepoLink project={project} />
             </article>
           ))}
         </div>

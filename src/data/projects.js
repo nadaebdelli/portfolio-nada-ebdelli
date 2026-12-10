@@ -9,6 +9,7 @@ export const projects = [
   {
     number: '01',
     name: 'EPOS',
+    repo: 'https://github.com/NADAEB21/epos-pfe',
     type: 'End-of-studies project',
     summary:
       'A practical-exam assessment platform that supports the full workflow, from planning and convocations to live grading and audited corrections.',
@@ -51,6 +52,7 @@ export const projects = [
   {
     number: '02',
     name: 'MYCITY',
+    repo: 'https://github.com/NADAEB21/smart-city-platform',
     type: 'Smart-city platform · 2025',
     summary:
       'An early smart-city microservices project exploring how services built with different API protocols can work together.',
@@ -75,6 +77,7 @@ export const projects = [
   {
     number: '04',
     name: 'PENTESTLAB',
+    repo: 'https://github.com/NADAEB21/PentestLab',
     type: 'Academic cybersecurity project',
     summary:
       'A web platform for organizing security scans and keeping track of target assets and scan history.',

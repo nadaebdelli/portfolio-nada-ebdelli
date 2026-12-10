@@ -1,10 +1,10 @@
 import { useRef } from 'react'
 import useScrollReveal from '../../../hooks/useScrollReveal'
+import useSplitHeadings from '../../../hooks/useSplitHeadings'
 import './Skills.css'
 
 const revealTargets = [
   '.skills__label',
-  '.skills__content > h2',
   '.skills__intro',
   '.skill-card',
 ]
@@ -39,6 +39,7 @@ const skillGroups = [
 function Skills() {
   const skillsRef = useRef(null)
   useScrollReveal(skillsRef, revealTargets)
+  useSplitHeadings(skillsRef)
 
   return (
     <section id="skills" className="skills" ref={skillsRef}>

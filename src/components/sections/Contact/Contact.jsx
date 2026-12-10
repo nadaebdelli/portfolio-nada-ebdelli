@@ -1,12 +1,12 @@
 import { useRef } from 'react'
 import resumePdf from '../../../assets/documents/Nada_Ebdelli_CV.pdf'
 import useScrollReveal from '../../../hooks/useScrollReveal'
+import useSplitHeadings from '../../../hooks/useSplitHeadings'
 import './Contact.css'
 
 const revealTargets = [
   '.contact__label',
   '.contact__eyebrow',
-  '.contact__content > h2',
   '.contact__intro',
   '.contact-link',
   '.contact__resume',
@@ -46,6 +46,7 @@ const contactLinks = [
 function Contact() {
   const contactRef = useRef(null)
   useScrollReveal(contactRef, revealTargets)
+  useSplitHeadings(contactRef)
 
   return (
     <section id="contact" className="contact" ref={contactRef}>

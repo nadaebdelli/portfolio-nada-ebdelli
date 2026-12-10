@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { SplitText } from 'gsap/SplitText'
 import portrait from '../../../assets/images/nada-portrait.png'
+import { MOTION_OK, introReady } from '../../../lib/motion'
 import "./Hero.css";
 
 function Hero() {
@@ -9,23 +11,46 @@ function Hero() {
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
 
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    media.add(MOTION_OK, () => {
+      const titleSplit = SplitText.create('.hero__title', {
+        type: 'chars,words',
+        mask: 'chars',
+        charsClass: 'split-char',
+      })
+
+      // Built paused (so everything starts hidden) and played once the preloader lifts.
+      const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } })
 
       timeline
         .from('.hero__eyebrow', { autoAlpha: 0, y: 18, duration: 0.6 })
-        .from('.hero__title', { autoAlpha: 0, y: 30, duration: 0.8 }, '-=0.3')
-        .from('.hero__description', { autoAlpha: 0, y: 22, duration: 0.7 }, '-=0.45')
-        .from('.hero__actions', { autoAlpha: 0, y: 14, duration: 0.55 }, '-=0.4')
+        .from(
+          titleSplit.chars,
+          { yPercent: 115, rotate: 8, duration: 0.9, ease: 'power4.out', stagger: 0.035 },
+          '-=0.35',
+        )
+        .from('.hero__description', { autoAlpha: 0, y: 22, duration: 0.7 }, '-=0.5')
+        .from('.hero__actions', { autoAlpha: 0, y: 14, duration: 0.55 }, '-=0.45')
+        .from(
+          '.hero__visual',
+          { autoAlpha: 0, scale: 0.9, y: 30, duration: 1.1, ease: 'power2.out' },
+          0.1,
+        )
 
-      gsap.from('.hero__visual', {
-        autoAlpha: 0,
-        scale: 0.94,
-        y: 20,
-        duration: 1,
-        ease: 'power2.out',
-        delay: 0.25,
-      })
+      introReady.then(() => timeline.play())
+
+      // Scroll-out: copy drifts up and fades, the portrait sinks and turns away.
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+        .to('.hero__copy', { yPercent: -35, autoAlpha: 0, ease: 'none' }, 0)
+        .to('.hero__visual', { yPercent: 22, rotation: -8, ease: 'none' }, 0)
+        .to('.hero__orbit--inner', { scale: 1.25, ease: 'none' }, 0)
 
       gsap.to('.hero__portrait-frame', {
         y: -8,
@@ -42,6 +67,8 @@ function Hero() {
         ease: 'none',
         repeat: -1,
       })
+
+      return () => titleSplit.revert()
     }, heroRef)
 
     media.add(

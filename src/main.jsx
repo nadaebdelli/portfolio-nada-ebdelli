@@ -1,11 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { initSmoothScroll } from './lib/motion'
 import './index.css'
 import App from './App.jsx'
 
-gsap.registerPlugin(ScrollTrigger)
+initSmoothScroll()
 
 // Re-measure every ScrollTrigger once fonts and media have settled the layout,
 // otherwise reveal/scrub start points are computed against a stale page height.

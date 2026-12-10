@@ -18,8 +18,16 @@
   box-sizing: border-box;
 }
 
-html {
+/* Lenis handles smooth scrolling; native smoothing is only a fallback without it. */
+html:not(.lenis) {
   scroll-behavior: smooth;
+}
+
+/* SplitText line masks: leave room for descenders under tight line-heights. */
+.split-line-mask,
+.split-char-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 body {

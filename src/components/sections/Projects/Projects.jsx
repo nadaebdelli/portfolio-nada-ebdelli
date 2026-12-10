@@ -1,20 +1,48 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import useScrollReveal from '../../../hooks/useScrollReveal'
+import { DESKTOP_MOTION, MOTION_OK } from '../../../lib/motion'
+import useScrollReveal, { batchReveal } from '../../../hooks/useScrollReveal'
+import useSplitHeadings from '../../../hooks/useSplitHeadings'
 import { projects } from '../../../data/projects'
 import './Projects.css'
 
 const revealTargets = [
   '.projects__label',
-  '.projects__content > h2',
   '.projects__intro',
   '.epos-showcase',
-  '.project-card',
 ]
 
 function FeaturedEpos({ project }) {
   const [activeStep, setActiveStep] = useState(0)
   const currentStep = project.workflow[activeStep]
+  const workflowRef = useRef(null)
+  const stepCount = project.workflow.length
+
+  // The workflow "plays" as you scroll past it; clicking a step still works.
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia()
+
+    media.add(MOTION_OK, () => {
+      let lastIndex = -1
+      const trigger = ScrollTrigger.create({
+        trigger: workflowRef.current,
+        start: 'top 70%',
+        end: 'bottom 30%',
+        onUpdate: ({ progress }) => {
+          const index = Math.min(stepCount - 1, Math.floor(progress * stepCount))
+          if (index !== lastIndex) {
+            lastIndex = index
+            setActiveStep(index)
+          }
+        },
+      })
+
+      return () => trigger.kill()
+    })
+
+    return () => media.revert()
+  }, [stepCount])
 
   return (
     <article className="epos-showcase" aria-labelledby="epos-title">
@@ -43,7 +71,7 @@ function FeaturedEpos({ project }) {
           <p className="epos-showcase__caption">End-of-studies project walkthrough</p>
         </div>
 
-        <div className="epos-showcase__workflow">
+        <div className="epos-showcase__workflow" ref={workflowRef}>
           <p className="epos-showcase__eyebrow">The exam workflow</p>
 
           <div className="epos-showcase__steps" aria-label="EPOS workflow steps">
@@ -90,9 +118,83 @@ function FeaturedEpos({ project }) {
 
 function Projects() {
   const projectsRef = useRef(null)
+  const railRef = useRef(null)
+  const trackRef = useRef(null)
   useScrollReveal(projectsRef, revealTargets)
+  useSplitHeadings(projectsRef)
   const featuredProject = projects.find((project) => project.featured)
   const supportingProjects = projects.filter((project) => !project.featured)
+
+  // Desktop: supporting projects become a pinned, horizontally scrolling gallery.
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia()
+
+    media.add(`${DESKTOP_MOTION} and (min-height: 700px)`, () => {
+      const rail = railRef.current
+      const track = trackRef.current
+      rail.classList.add('projects__rail--horizontal')
+
+      // Each slide fills most of the rail so one project is in focus at a time.
+      const sizeSlides = () =>
+        rail.style.setProperty('--slide-width', `${Math.round(rail.clientWidth * 0.86)}px`)
+      sizeSlides()
+
+      const distance = () => Math.max(0, track.scrollWidth - rail.clientWidth)
+
+      const tween = gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: rail,
+          start: 'center center',
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+          onRefreshInit: sizeSlides,
+          onUpdate: ({ progress }) =>
+            rail.style.setProperty('--rail-progress', progress.toFixed(3)),
+        },
+      })
+
+      // Each slide eases into focus as it travels into the middle of the window.
+      const cardTweens = gsap.utils.toArray('.project-card', track).map((card) =>
+        gsap.fromTo(
+          card,
+          { opacity: 0.35, scale: 0.92 },
+          {
+            opacity: 1,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              containerAnimation: tween,
+              start: 'left right',
+              end: 'center 60%',
+              scrub: true,
+            },
+          },
+        ),
+      )
+
+      ScrollTrigger.refresh()
+
+      return () => {
+        cardTweens.forEach((cardTween) => cardTween.scrollTrigger?.kill())
+        rail.classList.remove('projects__rail--horizontal')
+        rail.style.removeProperty('--rail-progress')
+        rail.style.removeProperty('--slide-width')
+      }
+    })
+
+    // Everywhere else the cards keep the regular stacked reveal.
+    media.add(
+      `${MOTION_OK} and (max-width: 1000px), ${MOTION_OK} and (max-height: 699px)`,
+      () => batchReveal(gsap.utils.toArray('.project-card', trackRef.current)),
+    )
+
+    return () => media.revert()
+  }, [])
 
   return (
     <section id="projects" className="projects" ref={projectsRef}>
@@ -111,7 +213,11 @@ function Projects() {
 
         {featuredProject && <FeaturedEpos project={featuredProject} />}
 
-        <div className="projects__grid">
+        <div className="projects__rail" ref={railRef}>
+          <div className="projects__rail-progress" aria-hidden="true">
+            <span />
+          </div>
+        <div className="projects__grid" ref={trackRef}>
           {supportingProjects.map((project) => (
             <article className="project-card" key={project.name}>
               {project.image && (
@@ -142,6 +248,7 @@ function Projects() {
               </ul>
             </article>
           ))}
+        </div>
         </div>
       </div>
     </section>

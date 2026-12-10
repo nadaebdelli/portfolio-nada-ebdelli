@@ -247,14 +247,14 @@
     var(--color-surface);
   transition:
     border-color 200ms ease,
-    transform 200ms ease,
+    translate 200ms ease,
     box-shadow 200ms ease;
 }
 
 .project-card:hover {
   border-color: var(--color-primary);
   box-shadow: var(--shadow-pink);
-  transform: translateY(-4px);
+  translate: 0 -4px;
 }
 
 .project-card:focus-within {

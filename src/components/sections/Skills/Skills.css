@@ -54,14 +54,14 @@
   background: var(--color-surface);
   transition:
     border-color 200ms ease,
-    transform 200ms ease,
+    translate 200ms ease,
     box-shadow 200ms ease;
 }
 
 .skill-card:hover {
   border-color: var(--color-primary);
   box-shadow: var(--shadow-pink);
-  transform: translateY(-4px);
+  translate: 0 -4px;
 }
 
 .skill-card h3 {

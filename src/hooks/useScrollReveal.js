@@ -4,6 +4,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+/**
+ * Reveals elements as they scroll into view.
+ *
+ * Targets are hidden up front (before first paint, thanks to useLayoutEffect)
+ * so they never flash visible -> hidden -> visible. Once revealed, GSAP clears
+ * its inline transform so CSS hover effects take over without conflict.
+ */
 function useScrollReveal(containerRef, selectors) {
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
@@ -14,35 +21,26 @@ function useScrollReveal(containerRef, selectors) {
         const targets = selectors.flatMap((selector) =>
           gsap.utils.toArray(selector, containerRef.current),
         )
-        const animations = new Set()
+        if (!targets.length) return undefined
+
+        gsap.set(targets, { autoAlpha: 0, y: 40 })
+
         const triggers = ScrollTrigger.batch(targets, {
-          start: 'top 88%',
+          start: 'top 90%',
           once: true,
-          interval: 0.12,
-          batchMax: 4,
-          onEnter: (elements) => {
-            const animation = gsap.fromTo(
-              elements,
-              { autoAlpha: 0, y: 36, scale: 0.96 },
-              {
-                autoAlpha: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.72,
-                ease: 'back.out(1.25)',
-                stagger: 0.1,
-                overwrite: 'auto',
-              },
-            )
-            animations.add(animation)
-            animation.eventCallback('onComplete', () => animations.delete(animation))
-          },
+          onEnter: (elements) =>
+            gsap.to(elements, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.8,
+              ease: 'power3.out',
+              stagger: 0.08,
+              overwrite: true,
+              clearProps: 'transform',
+            }),
         })
 
-        return () => {
-          triggers.forEach((trigger) => trigger.kill())
-          animations.forEach((animation) => animation.kill())
-        }
+        return () => triggers.forEach((trigger) => trigger.kill())
       },
       containerRef,
     )

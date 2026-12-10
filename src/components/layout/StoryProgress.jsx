@@ -1,5 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './StoryProgress.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const storySections = [
   { id: 'hero', label: 'Introduction' },
@@ -12,14 +16,16 @@ const storySections = [
 
 function StoryProgress() {
   const [activeSection, setActiveSection] = useState('hero')
-  const [progress, setProgress] = useState(0)
   const [sectionPositions, setSectionPositions] = useState({})
+  const trackRef = useRef(null)
+  const fillRef = useRef(null)
 
   useEffect(() => {
     const sections = storySections
       .map(({ id }) => document.getElementById(id))
       .filter(Boolean)
 
+    // Active chapter: only fires when a section crosses the middle band.
     const observer = new IntersectionObserver(
       (entries) => {
         const activeEntry = entries
@@ -30,82 +36,63 @@ function StoryProgress() {
       },
       { rootMargin: '-42% 0px -42% 0px', threshold: 0 },
     )
-
     sections.forEach((section) => observer.observe(section))
 
+    // Dot positions only change when the layout changes, so compute them on refresh.
     const updateSectionPositions = () => {
-      const scrollRange = document.documentElement.scrollHeight - window.innerHeight
-      const positions = Object.fromEntries(
-        sections.map((section) => {
-          const sectionCenter =
-            section.getBoundingClientRect().top +
-            window.scrollY +
-            section.offsetHeight / 2 -
-            window.innerHeight / 2
-          const position =
-            scrollRange > 0 ? Math.min(1, Math.max(0, sectionCenter / scrollRange)) : 0
-
-          return [section.id, position]
-        }),
+      const scrollRange = ScrollTrigger.maxScroll(window)
+      setSectionPositions(
+        Object.fromEntries(
+          sections.map((section) => {
+            const sectionCenter =
+              section.getBoundingClientRect().top +
+              window.scrollY +
+              section.offsetHeight / 2 - window.innerHeight / 2
+            const position =
+              scrollRange > 0 ? Math.min(1, Math.max(0, sectionCenter / scrollRange)) : 0
+            return [section.id, position]
+          }),
+        ),
       )
-
-      setSectionPositions(positions)
     }
 
-    let frameId = null
-    const updateProgress = () => {
-      if (frameId !== null) return
-
-      frameId = window.requestAnimationFrame(() => {
-        frameId = null
-        const scrollRange = document.documentElement.scrollHeight - window.innerHeight
-        const scrollRatio =
-          scrollRange > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollRange)) : 0
-
-        setProgress(Math.round(scrollRatio * 100))
-      })
-    }
-
-    updateProgress()
-    updateSectionPositions()
-    window.addEventListener('scroll', updateProgress, { passive: true })
-    window.addEventListener('resize', updateProgress)
-    window.addEventListener('resize', updateSectionPositions)
-    const resizeObserver = new ResizeObserver(updateSectionPositions)
-    resizeObserver.observe(document.documentElement)
+    // Progress bar: written straight to the DOM, no React re-render per frame.
+    const progressTrigger = ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: ({ progress }) => {
+        fillRef.current?.style.setProperty('--story-progress', progress)
+        trackRef.current?.setAttribute('aria-valuenow', Math.round(progress * 100))
+      },
+      onRefresh: ({ progress }) => {
+        fillRef.current?.style.setProperty('--story-progress', progress)
+        updateSectionPositions()
+      },
+    })
 
     return () => {
       observer.disconnect()
-      resizeObserver.disconnect()
-      window.removeEventListener('scroll', updateProgress)
-      window.removeEventListener('resize', updateProgress)
-      window.removeEventListener('resize', updateSectionPositions)
-      if (frameId !== null) window.cancelAnimationFrame(frameId)
+      progressTrigger.kill()
     }
   }, [])
 
   return (
     <nav className="story-progress" aria-label="Story sections">
       <div
+        ref={trackRef}
         className="story-progress__track"
         role="progressbar"
         aria-label="Page reading progress"
         aria-valuemin="0"
         aria-valuemax="100"
-        aria-valuenow={progress}
+        aria-valuenow="0"
       >
-        <span
-          className="story-progress__fill"
-          style={{ '--story-progress': progress / 100 }}
-        />
+        <span ref={fillRef} className="story-progress__fill" style={{ '--story-progress': 0 }} />
       </div>
 
       <ul className="story-progress__links">
         {storySections.map(({ id, label }) => (
-          <li
-            key={id}
-            style={{ top: `${(sectionPositions[id] ?? 0) * 100}%` }}
-          >
+          <li key={id} style={{ top: `${(sectionPositions[id] ?? 0) * 100}%` }}>
             <a
               href={`#${id}`}
               aria-label={label}

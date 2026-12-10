@@ -71,12 +71,12 @@
   background: rgba(13, 6, 18, 0.45);
   transition:
     border-color 200ms ease,
-    transform 200ms ease,
+    translate 200ms ease,
     background 200ms ease;
 }
 
 .contact-link:hover {
-  transform: translateY(-2px);
+  translate: 0 -2px;
   border-color: var(--color-primary);
   background: var(--color-surface-light);
 }
@@ -125,12 +125,12 @@
   color: #190817;
   font-weight: 700;
   transition:
-    transform 200ms ease,
+    translate 200ms ease,
     background 200ms ease;
 }
 
 .contact__resume:hover {
-  transform: translateY(-2px);
+  translate: 0 -2px;
   background: var(--color-primary-light);
 }
 

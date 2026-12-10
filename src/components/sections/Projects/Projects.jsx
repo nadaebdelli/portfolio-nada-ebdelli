@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import useScrollReveal from '../../../hooks/useScrollReveal'
 import { projects } from '../../../data/projects'
 import './Projects.css'
@@ -33,6 +34,7 @@ function FeaturedEpos({ project }) {
             className="epos-showcase__video"
             controls
             preload="metadata"
+            onLoadedMetadata={() => ScrollTrigger.refresh()}
             aria-label={`${project.name} project demo`}
           >
             <source src={project.video} type="video/mp4" />
